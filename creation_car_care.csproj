@@ -126,6 +126,7 @@
     <Compile Include="Models\ServiceModels.cs" />
     <Compile Include="Models\BookingModels.cs" />
     <Compile Include="Services\StudioManager.cs" />
+    <Compile Include="Services\EmailService.cs" />
     <Compile Include="Controls\StudioStatBanner.ascx.cs">
       <DependentUpon>StudioStatBanner.ascx</DependentUpon>
       <SubType>ASPXCodeBehind</SubType>

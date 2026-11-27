@@ -1,5 +1,6 @@
 using System;
 using System.Data.SqlClient;
+using creation_car_care.Services;
 
 namespace creation_car_care
 {
@@ -51,16 +52,24 @@ namespace creation_car_care
                     }
                 }
 
+                // Generate authentic random 4-digit OTP
+                string otp = EmailService.GenerateOTP(4);
+
+                // Attempt to send live verification email to user's registered inbox
+                string statusMsg;
+                bool isEmailSent = EmailService.SendOTPEmail(email, fullName, otp, "Account Registration", out statusMsg);
+
                 // Clear any previous conflicting sessions
                 Session.Remove("IsResetFlow");
                 Session.Remove("ResetEmail");
 
-                // Save registration details in Session for OTP verification (State Management)
+                // Save registration details & generated OTP in Session (State Management)
                 Session["RegFullName"] = fullName;
                 Session["RegEmail"] = email;
                 Session["RegMobile"] = mobile;
                 Session["RegPassword"] = password;
-                Session["OTP"] = "1234";
+                Session["GeneratedOTP"] = otp;
+                Session["OTPEmailSent"] = isEmailSent;
 
                 Response.Redirect("VerifyOTP.aspx", false);
                 Context.ApplicationInstance.CompleteRequest();

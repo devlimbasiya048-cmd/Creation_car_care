@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Data.SqlClient;
+using creation_car_care.Services;
 
 namespace creation_car_care
 {
@@ -24,34 +25,46 @@ namespace creation_car_care
             {
                 using (SqlConnection con = new SqlConnection(connString))
                 {
-                    string qry = "SELECT COUNT(*) FROM Users WHERE Email = @Email OR MobileNumber = @Email";
+                    string qry = "SELECT Email, FullName FROM Users WHERE Email = @Email OR MobileNumber = @Email";
                     using (SqlCommand cmd = new SqlCommand(qry, con))
                     {
                         cmd.Parameters.AddWithValue("@Email", txtEmailOrMobile.Text.Trim());
                         con.Open();
-                        int count = Convert.ToInt32(cmd.ExecuteScalar());
-
-                        if (count > 0)
+                        using (SqlDataReader dr = cmd.ExecuteReader())
                         {
-                            // Clear registration sessions if any exist to avoid conflicts
-                            Session.Remove("RegEmail");
-                            Session.Remove("RegFullName");
-                            Session.Remove("RegPassword");
-                            Session.Remove("RegMobile");
+                            if (dr.Read())
+                            {
+                                string targetEmail = dr["Email"]?.ToString();
+                                string fullName = dr["FullName"]?.ToString();
 
-                            // Store password reset details and OTP in Session
-                            Session["ResetEmail"] = txtEmailOrMobile.Text.Trim();
-                            Session["IsResetFlow"] = true;
-                            Session["OTP"] = "1234";
+                                // Clear registration sessions if any exist to avoid conflicts
+                                Session.Remove("RegEmail");
+                                Session.Remove("RegFullName");
+                                Session.Remove("RegPassword");
+                                Session.Remove("RegMobile");
 
-                            // Thread-safe redirect to VerifyOTP.aspx
-                            Response.Redirect("VerifyOTP.aspx", false);
-                            Context.ApplicationInstance.CompleteRequest();
-                        }
-                        else
-                        {
-                            lblMsg.ForeColor = System.Drawing.Color.Red;
-                            lblMsg.Text = "Email or Mobile number not found!";
+                                // Generate real dynamic 4-digit OTP
+                                string otp = EmailService.GenerateOTP(4);
+
+                                // Send live OTP email
+                                string statusMsg;
+                                bool sent = EmailService.SendOTPEmail(targetEmail, fullName, otp, "Password Reset", out statusMsg);
+
+                                // Store password reset details and OTP in Session
+                                Session["ResetEmail"] = targetEmail;
+                                Session["IsResetFlow"] = true;
+                                Session["GeneratedOTP"] = otp;
+                                Session["OTPEmailSent"] = sent;
+
+                                // Thread-safe redirect to VerifyOTP.aspx
+                                Response.Redirect("VerifyOTP.aspx", false);
+                                Context.ApplicationInstance.CompleteRequest();
+                            }
+                            else
+                            {
+                                lblMsg.ForeColor = System.Drawing.Color.Red;
+                                lblMsg.Text = "Email or Mobile number not found!";
+                            }
                         }
                     }
                 }

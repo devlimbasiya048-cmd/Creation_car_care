@@ -39,6 +39,9 @@ namespace creation_car_care
         /// Auto-generated field.
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblTargetEmail;
+        protected global::System.Web.UI.WebControls.Panel pnlEmailSuccessNotice;
+        protected global::System.Web.UI.WebControls.Panel pnlDemoNotice;
         protected global::System.Web.UI.WebControls.Label lblMsg;
         protected global::System.Web.UI.WebControls.Label lblTargetMobile;
         protected global::System.Web.UI.WebControls.LinkButton lnkResend;

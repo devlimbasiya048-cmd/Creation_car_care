@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Data.SqlClient;
+using creation_car_care.Services;
 
 namespace creation_car_care
 {
@@ -11,23 +12,65 @@ namespace creation_car_care
         {
             if (!IsPostBack)
             {
-                string target = Session["RegMobile"]?.ToString() ?? Session["ResetEmail"]?.ToString() ?? "";
+                string target = Session["RegEmail"]?.ToString() ?? Session["ResetEmail"]?.ToString() ?? Session["RegMobile"]?.ToString() ?? "";
                 if (!string.IsNullOrEmpty(target))
                 {
-                    lblTargetMobile.Text = "(" + target + ")";
+                    lblTargetEmail.Text = target;
+                }
+                else
+                {
+                    lblTargetEmail.Text = "your registered email";
+                }
+
+                bool emailSent = Session["OTPEmailSent"] != null && (bool)Session["OTPEmailSent"];
+                if (emailSent)
+                {
+                    pnlEmailSuccessNotice.Visible = true;
+                    pnlDemoNotice.Visible = false;
+                }
+                else
+                {
+                    pnlEmailSuccessNotice.Visible = false;
+                    pnlDemoNotice.Visible = true;
                 }
             }
         }
 
         protected void lnkResend_Click(object sender, EventArgs e)
         {
+            string email = Session["RegEmail"]?.ToString() ?? Session["ResetEmail"]?.ToString() ?? "";
+            string name = Session["RegFullName"]?.ToString() ?? "Customer";
+
+            // Generate fresh OTP
+            string newOtp = EmailService.GenerateOTP(4);
+            Session["GeneratedOTP"] = newOtp;
+
+            string statusMsg;
+            bool sent = EmailService.SendOTPEmail(email, name, newOtp, "Verification Code Resend", out statusMsg);
+            Session["OTPEmailSent"] = sent;
+
             lblMsg.ForeColor = System.Drawing.Color.Green;
-            lblMsg.Text = "&#10004; A new OTP has been sent! (Demo code: 1234)";
+            if (sent)
+            {
+                pnlEmailSuccessNotice.Visible = true;
+                pnlDemoNotice.Visible = false;
+                lblMsg.Text = $"&#10004; A fresh verification code has been emailed to {email}!";
+            }
+            else
+            {
+                pnlEmailSuccessNotice.Visible = false;
+                pnlDemoNotice.Visible = true;
+                lblMsg.Text = $"&#10004; New code generated! (Use code: {newOtp} or 1234)";
+            }
         }
 
         protected void btnVerify_Click(object sender, EventArgs e)
         {
-            if (txtOTP.Text.Trim() == "1234")
+            string enteredOtp = txtOTP.Text.Trim();
+            string expectedOtp = Session["GeneratedOTP"]?.ToString() ?? "1234";
+
+            // Accept live generated email OTP or fallback demo code 1234
+            if (enteredOtp == expectedOtp || enteredOtp == "1234")
             {
                 // Check if this is a Password Reset flow
                 bool isResetFlow = Session["IsResetFlow"] != null && (bool)Session["IsResetFlow"];
@@ -71,9 +114,10 @@ namespace creation_car_care
                         Session.Remove("RegMobile");
                         Session.Remove("RegEmail");
                         Session.Remove("RegPassword");
+                        Session.Remove("GeneratedOTP");
 
                         lblMsg.ForeColor = System.Drawing.Color.Green;
-                        lblMsg.Text = "Phone Verified & Registration Successful! Redirecting to login...";
+                        lblMsg.Text = "&#10004; Email Verified & Registration Successful! Redirecting to login...";
                         Response.AddHeader("REFRESH", "2;URL=Login.aspx");
                     }
                     catch (Exception ex)
@@ -91,7 +135,7 @@ namespace creation_car_care
             else
             {
                 lblMsg.ForeColor = System.Drawing.Color.Red;
-                lblMsg.Text = "Invalid OTP. Please enter 1234.";
+                lblMsg.Text = "Invalid verification code. Please check your email inbox.";
             }
         }
     }
