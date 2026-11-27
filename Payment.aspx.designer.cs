@@ -16,10 +16,14 @@ namespace creation_car_care
         protected global::System.Web.UI.WebControls.Label lblDiscountAmount;
         protected global::System.Web.UI.WebControls.Label lblTotalToPay;
         protected global::System.Web.UI.WebControls.HiddenField hfPaymentMethod;
+        protected global::System.Web.UI.WebControls.HiddenField hfRazorpayPaymentId;
         protected global::System.Web.UI.WebControls.Button btnPayNow;
+        protected global::System.Web.UI.WebControls.Button btnRazorpaySubmit;
 
         protected global::System.Web.UI.WebControls.Panel pnlSuccess;
         protected global::System.Web.UI.WebControls.Label lblSuccessCode;
+        protected global::System.Web.UI.WebControls.Panel pnlSuccessTxn;
+        protected global::System.Web.UI.WebControls.Label lblSuccessTxnId;
         protected global::System.Web.UI.WebControls.Label lblSuccessService;
         protected global::System.Web.UI.WebControls.Label lblSuccessSlot;
         protected global::System.Web.UI.WebControls.Label lblSuccessMethod;
