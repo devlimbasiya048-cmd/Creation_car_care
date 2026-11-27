@@ -43,6 +43,13 @@
         </div>
 
         <div style="margin-bottom: 18px;">
+            <label style="display: block; font-size: 13px; font-weight: bold; color: #333; margin-bottom: 6px;">Mobile Number</label>
+            <asp:TextBox ID="txtMobile" runat="server" placeholder="Enter 10-digit mobile number" MaxLength="10" style="width: 100%; padding: 11px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 14px; box-sizing: border-box; outline: none;"></asp:TextBox>
+            <asp:RequiredFieldValidator ID="rfvMobile" runat="server" ControlToValidate="txtMobile" ErrorMessage="Mobile Number is required." Display="Dynamic" ForeColor="#dc2626" Font-Size="12px" />
+            <asp:RegularExpressionValidator ID="revMobile" runat="server" ControlToValidate="txtMobile" ValidationExpression="^[0-9]{10}$" ErrorMessage="Please enter a valid 10-digit mobile number." Display="Dynamic" ForeColor="#dc2626" Font-Size="12px" />
+        </div>
+
+        <div style="margin-bottom: 18px;">
             <label style="display: block; font-size: 13px; font-weight: bold; color: #333; margin-bottom: 6px;">Password</label>
             <asp:TextBox ID="txtPassword" runat="server" TextMode="Password" placeholder="Create a password" style="width: 100%; padding: 11px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 14px; box-sizing: border-box; outline: none;"></asp:TextBox>
             <asp:RequiredFieldValidator ID="rfvPassword" runat="server" ControlToValidate="txtPassword" ErrorMessage="Password is required." Display="Dynamic" ForeColor="#dc2626" Font-Size="12px" />

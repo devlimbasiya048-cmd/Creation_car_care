@@ -1,9 +1,12 @@
 using System;
+using System.Data.SqlClient;
 
 namespace creation_car_care
 {
     public partial class Register : System.Web.UI.Page
     {
+        string connString = @"Data Source=(localdb)\MSSQLLocalDB;Initial Catalog=CreationCarCareDB;Integrated Security=True";
+
         protected void Page_Load(object sender, EventArgs e)
         {
         }
@@ -16,7 +19,12 @@ namespace creation_car_care
                 return;
             }
 
-            if (string.IsNullOrWhiteSpace(txtFullName.Text) || string.IsNullOrWhiteSpace(txtEmail.Text) || string.IsNullOrWhiteSpace(txtPassword.Text))
+            string fullName = txtFullName.Text.Trim();
+            string email = txtEmail.Text.Trim();
+            string mobile = txtMobile.Text.Trim();
+            string password = txtPassword.Text.Trim();
+
+            if (string.IsNullOrWhiteSpace(fullName) || string.IsNullOrWhiteSpace(email) || string.IsNullOrWhiteSpace(mobile) || string.IsNullOrWhiteSpace(password))
             {
                 lblError.Text = "Please fill in all required fields.";
                 return;
@@ -24,10 +32,35 @@ namespace creation_car_care
 
             try
             {
+                // Verify if Email or Mobile is already registered in Users table
+                using (SqlConnection con = new SqlConnection(connString))
+                {
+                    string checkQry = "SELECT COUNT(*) FROM Users WHERE Email = @Email OR MobileNumber = @Mobile";
+                    using (SqlCommand cmd = new SqlCommand(checkQry, con))
+                    {
+                        cmd.Parameters.AddWithValue("@Email", email);
+                        cmd.Parameters.AddWithValue("@Mobile", mobile);
+                        con.Open();
+                        int exists = Convert.ToInt32(cmd.ExecuteScalar());
+
+                        if (exists > 0)
+                        {
+                            lblError.Text = "This Email or Mobile number is already registered! Please login.";
+                            return;
+                        }
+                    }
+                }
+
+                // Clear any previous conflicting sessions
+                Session.Remove("IsResetFlow");
+                Session.Remove("ResetEmail");
+
                 // Save registration details in Session for OTP verification (State Management)
-                Session["RegFullName"] = txtFullName.Text.Trim();
-                Session["RegEmail"] = txtEmail.Text.Trim();
-                Session["RegPassword"] = txtPassword.Text.Trim();
+                Session["RegFullName"] = fullName;
+                Session["RegEmail"] = email;
+                Session["RegMobile"] = mobile;
+                Session["RegPassword"] = password;
+                Session["OTP"] = "1234";
 
                 Response.Redirect("VerifyOTP.aspx", false);
                 Context.ApplicationInstance.CompleteRequest();

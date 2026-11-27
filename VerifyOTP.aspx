@@ -8,7 +8,7 @@
         
         <h2 style="color: #111; margin-bottom: 10px; font-size: 24px; font-weight: bold;">Phone Verification</h2>
         <p style="color: #666; font-size: 14px; margin-bottom: 30px;">
-            Enter the 4-digit code sent to your mobile number. <br/><b>(Demo OTP: 1234)</b>
+            Enter the 4-digit code sent to your mobile number <asp:Label ID="lblTargetMobile" runat="server" Font-Bold="true" ForeColor="#ea580c"></asp:Label>. <br/><b>(Demo OTP: 1234)</b>
         </p>
 
         <!-- 4 Digit OTP Inputs Style -->
@@ -23,7 +23,7 @@
         </div>
 
         <div style="margin-top: 20px; font-size: 13px; color: #666;">
-            Didn't receive code? <asp:LinkButton ID="lnkResend" runat="server" style="color: #FF8A00; text-decoration: none; font-weight: bold;">Resend OTP (30s)</asp:LinkButton>
+            Didn't receive code? <asp:LinkButton ID="lnkResend" runat="server" OnClick="lnkResend_Click" style="color: #FF8A00; text-decoration: none; font-weight: bold;">Resend OTP</asp:LinkButton>
         </div>
     </div>
 </asp:Content>

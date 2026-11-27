@@ -9,6 +9,20 @@ namespace creation_car_care
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (!IsPostBack)
+            {
+                string target = Session["RegMobile"]?.ToString() ?? Session["ResetEmail"]?.ToString() ?? "";
+                if (!string.IsNullOrEmpty(target))
+                {
+                    lblTargetMobile.Text = "(" + target + ")";
+                }
+            }
+        }
+
+        protected void lnkResend_Click(object sender, EventArgs e)
+        {
+            lblMsg.ForeColor = System.Drawing.Color.Green;
+            lblMsg.Text = "&#10004; A new OTP has been sent! (Demo code: 1234)";
         }
 
         protected void btnVerify_Click(object sender, EventArgs e)
@@ -39,7 +53,7 @@ namespace creation_car_care
                     {
                         using (SqlConnection con = new SqlConnection(connString))
                         {
-                            string qry = "INSERT INTO Users (FullName, MobileNumber, Email, Password) VALUES (@Name, @Mobile, @Email, @Pass)";
+                            string qry = "INSERT INTO Users (FullName, MobileNumber, Email, Password, IsAdmin, IsBlocked) VALUES (@Name, @Mobile, @Email, @Pass, 0, 0)";
                             using (SqlCommand cmd = new SqlCommand(qry, con))
                             {
                                 cmd.Parameters.AddWithValue("@Name", (object)fullName ?? DBNull.Value);
