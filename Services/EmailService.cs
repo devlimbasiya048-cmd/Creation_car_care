@@ -37,8 +37,8 @@ namespace creation_car_care.Services
 
             string smtpHost = ConfigurationManager.AppSettings["SmtpHost"] ?? "smtp.gmail.com";
             int smtpPort = int.TryParse(ConfigurationManager.AppSettings["SmtpPort"], out int p) ? p : 587;
-            string senderEmail = ConfigurationManager.AppSettings["SmtpSenderEmail"] ?? "";
-            string senderPassword = ConfigurationManager.AppSettings["SmtpSenderPassword"] ?? "";
+            string senderEmail = (ConfigurationManager.AppSettings["SmtpSenderEmail"] ?? "").Trim();
+            string senderPassword = (ConfigurationManager.AppSettings["SmtpSenderPassword"] ?? "").Replace(" ", "").Trim();
             string senderName = ConfigurationManager.AppSettings["SmtpSenderName"] ?? "Creation Car Care Studio";
 
             // If SMTP credentials are not yet configured in Web.config, return fallback
