@@ -16,6 +16,7 @@ namespace creation_car_care
         protected global::System.Web.UI.WebControls.Label lblDiscountAmount;
         protected global::System.Web.UI.WebControls.Label lblTotalToPay;
         protected global::System.Web.UI.WebControls.HiddenField hfPaymentMethod;
+        protected global::System.Web.UI.WebControls.HiddenField hfRazorpayPaymentId;
         protected global::System.Web.UI.WebControls.Button btnPayNow;
 
         protected global::System.Web.UI.WebControls.Panel pnlSuccess;
@@ -23,6 +24,8 @@ namespace creation_car_care
         protected global::System.Web.UI.WebControls.Label lblSuccessService;
         protected global::System.Web.UI.WebControls.Label lblSuccessSlot;
         protected global::System.Web.UI.WebControls.Label lblSuccessMethod;
+        protected global::System.Web.UI.WebControls.Panel pnlRazorpaySuccessRow;
+        protected global::System.Web.UI.WebControls.Label lblSuccessRazorpayId;
         protected global::System.Web.UI.WebControls.Panel pnlSuccessOffer;
         protected global::System.Web.UI.WebControls.Label lblSuccessOffer;
         protected global::System.Web.UI.WebControls.Label lblSuccessPaid;
