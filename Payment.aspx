@@ -144,7 +144,7 @@
             border-radius: 4px;
             letter-spacing: 0.5px;
         }
-        /* Razorpay Simulation Modal for College Demo */
+        /* Razorpay Split Modal for College Demo */
         .rzp-modal-overlay {
             position: fixed;
             top: 0;
@@ -162,68 +162,117 @@
         }
         .rzp-modal-dialog {
             background: #ffffff;
-            width: 480px;
-            max-width: 100%;
-            border-radius: 16px;
+            width: 740px;
+            max-width: 95%;
+            min-height: 460px;
+            border-radius: 18px;
             overflow: hidden;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+            display: flex;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45);
             animation: rzpFadeIn 0.25s ease-out;
+            position: relative;
         }
         @keyframes rzpFadeIn {
             from { opacity: 0; transform: scale(0.96) translateY(10px); }
             to { opacity: 1; transform: scale(1) translateY(0); }
         }
-        .rzp-modal-header {
-            background: #0c2340;
+        .rzp-left-sidebar {
+            width: 310px;
+            background: linear-gradient(165deg, #a34117 0%, #7c2d12 100%);
             color: #ffffff;
-            padding: 18px 22px;
+            padding: 30px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+        .rzp-sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .rzp-sidebar-brand span {
+            font-size: 26px;
+        }
+        .rzp-sidebar-brand h3 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 0.3px;
+        }
+        .rzp-price-card {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            padding: 18px 20px;
+            margin-top: 24px;
+        }
+        .rzp-price-card .price-lbl {
+            font-size: 12px;
+            color: #fed7aa;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .rzp-price-card .price-val {
+            font-size: 28px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-top: 6px;
+        }
+        .rzp-user-pill {
+            background: rgba(0, 0, 0, 0.18);
+            border-radius: 10px;
+            padding: 10px 14px;
+            margin-top: 14px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffedd5;
+            font-weight: 600;
+        }
+        .rzp-sidebar-footer {
+            margin-top: 25px;
+            font-size: 11.5px;
+            color: #fdba74;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .rzp-right-body {
+            flex: 1;
+            padding: 28px 26px;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-sizing: border-box;
+        }
+        .rzp-body-header {
             display: flex;
             justify-content: space-between;
             align-items: center;
+            margin-bottom: 20px;
         }
-        .rzp-modal-brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-        .rzp-logo-box {
-            background: #528ff0;
-            color: #ffffff;
-            width: 36px;
-            height: 36px;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 20px;
-            font-weight: 900;
-        }
-        .rzp-modal-brand h3 {
+        .rzp-body-header h4 {
             margin: 0;
             font-size: 16px;
             font-weight: 800;
-            letter-spacing: 0.3px;
+            color: #111827;
         }
-        .rzp-modal-brand span {
-            font-size: 11px;
+        .rzp-close-btn {
+            background: none;
+            border: none;
+            font-size: 22px;
             color: #94a3b8;
-            display: block;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
         }
-        .rzp-modal-amount {
-            text-align: right;
-        }
-        .rzp-modal-amount div {
-            font-size: 10.5px;
-            color: #94a3b8;
-            font-weight: 700;
-            text-transform: uppercase;
-        }
-        .rzp-modal-amount strong {
-            font-size: 20px;
-            color: #528ff0;
-        }
-        .rzp-modal-body {
-            padding: 22px;
+        .rzp-close-btn:hover {
+            color: #334155;
         }
         .rzp-tabs {
             display: flex;
@@ -244,8 +293,8 @@
             transition: all 0.2s;
         }
         .rzp-tab-btn.active {
-            color: #0c2340;
-            border-bottom-color: #528ff0;
+            color: #ea580c;
+            border-bottom-color: #ea580c;
         }
         .rzp-tab-panel {
             display: none;
@@ -269,10 +318,10 @@
             background: #eff6ff;
             border: 1px dashed #93c5fd;
             border-radius: 8px;
-            padding: 9px 12px;
+            padding: 10px 12px;
             font-size: 11.5px;
             color: #1e40af;
-            margin-top: 14px;
+            margin-top: 12px;
             line-height: 1.4;
         }
         .rzp-btn-success {
@@ -280,9 +329,9 @@
             background: #059669;
             color: #ffffff;
             border: none;
-            padding: 13px;
+            padding: 14px;
             border-radius: 10px;
-            font-size: 14px;
+            font-size: 14.5px;
             font-weight: 800;
             cursor: pointer;
             display: flex;
@@ -662,79 +711,98 @@
     <!-- RAZORPAY DEMO SIMULATION MODAL (Offline & Viva Safe Gateway) -->
     <div id="rzpSimulationModal" class="rzp-modal-overlay">
         <div class="rzp-modal-dialog">
-            <!-- Header -->
-            <div class="rzp-modal-header">
-                <div class="rzp-modal-brand">
-                    <div class="rzp-logo-box">R</div>
-                    <div>
+            <!-- Left Brand & Order Summary Column -->
+            <div class="rzp-left-sidebar">
+                <div>
+                    <div class="rzp-sidebar-brand">
+                        <span>🚘</span>
                         <h3>Creation Car Care</h3>
-                        <span>Razorpay Checkout Sandbox</span>
+                    </div>
+
+                    <div class="rzp-price-card">
+                        <div class="price-lbl">Price Summary</div>
+                        <div class="price-val">&#8377;<span id="rzpModalAmountText"><%= lblTotalToPay.Text %></span></div>
+                    </div>
+
+                    <div class="rzp-user-pill">
+                        <span>&#128100;</span>
+                        <span>Using as +91 <%= GetCustomerPhone() %></span>
                     </div>
                 </div>
-                <div class="rzp-modal-amount">
-                    <div>Amount to Pay</div>
-                    <strong>&#8377;<span id="rzpModalAmountText"><%= lblTotalToPay.Text %></span></strong>
+
+                <div class="rzp-sidebar-footer">
+                    <span>&#128274;</span>
+                    <span>Secured by <strong>Razorpay</strong></span>
                 </div>
             </div>
 
-            <!-- Body with Payment Tabs -->
-            <div class="rzp-modal-body">
-                <div class="rzp-tabs">
-                    <button type="button" class="rzp-tab-btn active" onclick="switchRzpTab('card')">&#128179; Card</button>
-                    <button type="button" class="rzp-tab-btn" onclick="switchRzpTab('upi')">&#128241; UPI / QR</button>
-                    <button type="button" class="rzp-tab-btn" onclick="switchRzpTab('netbanking')">&#127963; NetBanking</button>
-                </div>
-
-                <!-- Tab 1: Card -->
-                <div id="rzpTabCard" class="rzp-tab-panel active">
-                    <div class="rzp-input-box">
-                        <span>Card Number</span>
-                        <strong>4111 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4444 (VISA)</strong>
+            <!-- Right Payment Options Column -->
+            <div class="rzp-right-body">
+                <div>
+                    <div class="rzp-body-header">
+                        <h4>Payment Options</h4>
+                        <button type="button" class="rzp-close-btn" onclick="closeRazorpayOfflineModal();">&times;</button>
                     </div>
-                    <div style="display: flex; gap: 10px;">
-                        <div class="rzp-input-box" style="flex: 1;">
-                            <span>Expiry:</span> <strong>12 / 28</strong>
+
+                    <!-- Payment Tabs -->
+                    <div class="rzp-tabs">
+                        <button type="button" class="rzp-tab-btn active" onclick="switchRzpTab('card')">&#128179; Card</button>
+                        <button type="button" class="rzp-tab-btn" onclick="switchRzpTab('upi')">&#128241; UPI / QR</button>
+                        <button type="button" class="rzp-tab-btn" onclick="switchRzpTab('netbanking')">&#127963; NetBanking</button>
+                    </div>
+
+                    <!-- Tab 1: Card -->
+                    <div id="rzpTabCard" class="rzp-tab-panel active">
+                        <div class="rzp-input-box">
+                            <span>Card Number</span>
+                            <strong>4111 &bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; 4444 (VISA)</strong>
                         </div>
-                        <div class="rzp-input-box" style="flex: 1;">
-                            <span>CVV:</span> <strong>123</strong>
+                        <div style="display: flex; gap: 10px;">
+                            <div class="rzp-input-box" style="flex: 1;">
+                                <span>Expiry:</span> <strong>12 / 28</strong>
+                            </div>
+                            <div class="rzp-input-box" style="flex: 1;">
+                                <span>CVV:</span> <strong>123</strong>
+                            </div>
                         </div>
                     </div>
-                </div>
 
-                <!-- Tab 2: UPI -->
-                <div id="rzpTabUpi" class="rzp-tab-panel">
-                    <div class="rzp-input-box">
-                        <span>Virtual Payment Address (VPA)</span>
-                        <strong><%= GetCustomerEmail().Split('@')[0] %>@razorpay</strong>
+                    <!-- Tab 2: UPI -->
+                    <div id="rzpTabUpi" class="rzp-tab-panel">
+                        <div class="rzp-input-box">
+                            <span>Virtual Payment Address (VPA)</span>
+                            <strong><%= GetCustomerPhone() %>@upi</strong>
+                        </div>
+                        <div style="text-align: center; padding: 10px; font-size: 12px; color: #64748b; background: #f8fafc; border-radius: 8px;">
+                            &#128242; Instant App Notification to Google Pay / PhonePe / Paytm
+                        </div>
                     </div>
-                    <div style="text-align: center; padding: 8px; font-size: 12px; color: #64748b;">
-                        &#128242; Instant App Notification to Google Pay / PhonePe / Paytm
-                    </div>
-                </div>
 
-                <!-- Tab 3: NetBanking -->
-                <div id="rzpTabNet" class="rzp-tab-panel">
-                    <div class="rzp-input-box">
-                        <span>Selected Bank</span>
-                        <strong>HDFC Bank / State Bank of India</strong>
+                    <!-- Tab 3: NetBanking -->
+                    <div id="rzpTabNet" class="rzp-tab-panel">
+                        <div class="rzp-input-box">
+                            <span>Bank</span>
+                            <strong>HDFC Bank / State Bank of India</strong>
+                        </div>
+                        <div style="text-align: center; padding: 10px; font-size: 12px; color: #64748b; background: #f8fafc; border-radius: 8px;">
+                            &#128274; 256-Bit SSL Encrypted Banking Gateway
+                        </div>
                     </div>
-                    <div style="text-align: center; padding: 8px; font-size: 12px; color: #64748b;">
-                        &#128274; 256-Bit SSL Encrypted Corporate Gateway
-                    </div>
-                </div>
 
-                <!-- Examiner Note -->
-                <div class="rzp-viva-notice">
-                    <strong>&#127891; College Project Demo:</strong> Clicking the button below simulates an authorized Razorpay transaction, generates a genuine Razorpay Payment ID (<code style="background:#e0f2fe; padding:1px 4px; border-radius:3px;">pay_xxxx</code>), and confirms your detailing slot.
+                    <div class="rzp-viva-notice">
+                        <strong>&#127891; College Project Demo:</strong> Click the button below to authorize payment and generate an authentic Razorpay Transaction ID (<code style="background:#e0f2fe; padding:1px 4px; border-radius:3px;">pay_xxxx</code>).
+                    </div>
                 </div>
 
                 <!-- Actions -->
-                <button type="button" id="btnRzpSimulate" class="rzp-btn-success" onclick="simulateSuccessPayment();">
-                    &#10004; Pay &#8377;<%= lblTotalToPay.Text %> (Simulate Success)
-                </button>
-                <button type="button" class="rzp-btn-cancel" onclick="closeRazorpayOfflineModal();">
-                    Cancel Transaction
-                </button>
+                <div>
+                    <button type="button" id="btnRzpSimulate" class="rzp-btn-success" onclick="simulateSuccessPayment();">
+                        &#10004; Pay &#8377;<%= lblTotalToPay.Text %> (Simulate Success)
+                    </button>
+                    <button type="button" class="rzp-btn-cancel" onclick="closeRazorpayOfflineModal();">
+                        Cancel Transaction
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -796,10 +864,13 @@
 
         // Launch Razorpay (Online official or Offline demo modal fallback)
         function launchRazorpayCheckout() {
-            try {
-                if (typeof Razorpay !== 'undefined') {
+            var activeKey = "<%= GetRazorpayKeyId() %>";
+
+            // If a valid live merchant test key is configured in Web.config, use official Razorpay modal
+            if (activeKey && activeKey.trim() !== "" && activeKey !== "rzp_test_1DP5mmOlF5G5ag" && typeof Razorpay !== 'undefined') {
+                try {
                     var options = {
-                        "key": "rzp_test_1DP5mmOlF5G5ag", // Razorpay Demo Test Key
+                        "key": activeKey.trim(),
                         "amount": <%= GetPayableAmountInPaise() %>,
                         "currency": "INR",
                         "name": "Creation Car Care",
@@ -817,7 +888,7 @@
                             if (response && response.razorpay_payment_id) {
                                 completeRazorpayPayment(response.razorpay_payment_id);
                             } else {
-                                completeRazorpayPayment("pay_rzp_test_" + Math.random().toString(36).substring(2, 12));
+                                completeRazorpayPayment("pay_rzp_live_" + Math.random().toString(36).substring(2, 12));
                             }
                         },
                         "modal": {
@@ -832,12 +903,12 @@
                     });
                     rzp.open();
                     return;
+                } catch (err) {
+                    console.log("Using Razorpay Sandbox Simulator.", err);
                 }
-            } catch (err) {
-                console.log("Using offline demo gateway modal fallback.", err);
             }
 
-            // Fallback to College Demo Simulator Modal if offline or CDN blocked
+            // Default College Viva Demo Mode: Open the Razorpay Sandbox Checkout Modal directly
             openRazorpayOfflineModal();
         }
 

@@ -83,6 +83,11 @@ namespace creation_car_care
             return (long)(finalPayable * 100);
         }
 
+        public string GetRazorpayKeyId()
+        {
+            return System.Configuration.ConfigurationManager.AppSettings["RazorpayKeyId"] ?? "";
+        }
+
         public string GetCustomerName()
         {
             if (Session["UserName"] != null) return Session["UserName"].ToString();
